@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15110D">
+<title>Free guide: how my reels went from 48 views to 1.6 million · Ethan Tan</title>
+<meta name="description" content="The 4 steps that took my reels from 48 views to 1.6 million, my tools for each step, and a first prompt to paste into Claude. Free.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Get the 4 steps that took my reels from 48 views to 1.6 million">
+<meta property="og:description" content="A free visual guide with my tools for each step and a first prompt to paste into Claude.">
+<meta property="og:image" content="https://exponentiallyio.github.io/reel-guide/og.jpg">
+<meta property="og:url" content="https://exponentiallyio.github.io/reel-guide/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The guide's cover: From 48 views to 1.6 million, by Ethan Tan">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="ethan.jpg">
+<script src="config.js"></script>
+<style>
+/* Landing page for the reel guide. The form posts to API_BASE (config.js); with API_BASE empty it goes straight to the guide.
+   Look: his reels. A dim warm room, chalk-white drawings, one gold. Cream for reading. */
+@font-face { font-family: "Grotesk"; src: url(fonts/SchibstedGrotesk-Variable.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Serif"; src: url(fonts/SourceSerif4-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Serif"; src: url(fonts/SourceSerif4-Italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Serif"; src: url(fonts/SourceSerif4-Bold.woff2) format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hand"; src: url(fonts/Caveat-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+/* metric-matched fallbacks (widths measured against Arial and Georgia), so the page does not jump when the fonts arrive */
+@font-face { font-family: "Grotesk fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica Neue"); font-weight: 400; size-adjust: 104.1%; ascent-override: 93.9%; descent-override: 24.8%; line-gap-override: 0%; }
+@font-face { font-family: "Grotesk fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Neue Bold"); font-weight: 700 900; size-adjust: 101.1%; ascent-override: 96.6%; descent-override: 25.5%; line-gap-override: 0%; }
+@font-face { font-family: "Serif fallback"; src: local("Georgia"); font-weight: 400; size-adjust: 100.8%; ascent-override: 102.8%; descent-override: 33.2%; line-gap-override: 0%; }
+@font-face { font-family: "Serif fallback"; src: local("Georgia Italic"), local("Georgia-Italic"); font-weight: 400; font-style: italic; size-adjust: 91.9%; ascent-override: 112.7%; descent-override: 36.5%; line-gap-override: 0%; }
+@font-face { font-family: "Serif fallback"; src: local("Georgia Bold"), local("Georgia-Bold"); font-weight: 600 700; size-adjust: 89.2%; ascent-override: 116.1%; descent-override: 37.6%; line-gap-override: 0%; }
+
+:root { color-scheme: dark;
+  --ground: #15110D; --ground-2: #1F1913; --chalk: #F3EAD6; --chalk-2: rgba(243,234,214,.68); --chalk-line: rgba(243,234,214,.14);
+  --gold: #F2BD4B; --gold-ink: #8A5F0E; --cream: #F5EDDF; --cream-2: #EADFCB; --ink: #231C15; --ink-2: #6B5E4E;
+  --serif: "Serif", "Serif fallback", Georgia, serif; --sans: "Grotesk", "Grotesk fallback", Arial, sans-serif; --hand: "Hand", "Bradley Hand", cursive;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .8 0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--ground); }
+body { margin: 0; color: var(--chalk); font-family: var(--sans); font-size: 16px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+  background: radial-gradient(120% 60% at 50% -8%, rgba(242,189,75,.13), transparent 62%), var(--grain), var(--ground); }
+.label { font-family: var(--sans); font-weight: 700; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+
+/* ---------- hero ---------- */
+.hero { padding: 16px 18px 0; text-align: center; }
+.top { display: flex; align-items: center; justify-content: center; gap: 9px; }
+.top img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+.top .label b { color: var(--chalk); font-weight: 700; }
+.top.desk { display: none; }
+
+/* the guide as an object */
+.cover-wrap { position: relative; display: grid; place-items: center; margin: 16px 0 14px; }
+.cover-wrap::before { content: ""; position: absolute; inset: 8% 18% -4%; background: radial-gradient(closest-side, rgba(242,189,75,.18), transparent); filter: blur(6px); }
+.cover { position: relative; width: 156px; aspect-ratio: 156 / 204; transform: rotate(-4.5deg); border-radius: 4px 9px 9px 4px;
+  background: linear-gradient(90deg, rgba(0,0,0,.42) 0, rgba(255,255,255,.06) 5px, transparent 11px), var(--grain), linear-gradient(160deg, #2A221A, #18130F 70%);
+  box-shadow: 0 1px 0 rgba(243,234,214,.08) inset, 0 22px 34px -10px rgba(0,0,0,.85), 0 6px 12px rgba(0,0,0,.5);
+  padding: 13px 12px 11px 16px; text-align: left; display: flex; flex-direction: column; }
+.cover::after { content: ""; position: absolute; inset: 6px 6px 6px 10px; border: 1px solid rgba(242,189,75,.38); border-radius: 3px 6px 6px 3px; pointer-events: none; }
+.cover .k { font-weight: 700; font-size: 6.6px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+.cover .t { font-family: var(--serif); font-weight: 600; font-size: 17px; line-height: 1.02; letter-spacing: -.01em; color: var(--chalk); margin-top: 5px; }
+.cover .t em { font-style: italic; font-weight: 400; color: var(--gold); }
+.cover .art { display: block; width: 112%; margin: auto -6% 0; height: auto; }
+.cover .foot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; font-weight: 700; font-size: 6.4px; letter-spacing: .2em; text-transform: uppercase; color: var(--chalk-2); }
+.cover .foot b { color: var(--gold); font-weight: 700; }
+
+h1 { font-family: var(--serif); font-weight: 400; font-size: 27px; line-height: 1.12; letter-spacing: -.012em; margin: 0 auto; max-width: 15em; text-wrap: balance; }
+h1 em { font-style: italic; color: var(--gold); white-space: nowrap; }
+.sub { display: none; }
+.nums { display: flex; justify-content: center; gap: 26px; margin: 12px 0 0; padding: 0; list-style: none; }
+.nums li { display: grid; justify-items: center; }
+.nums b { font-family: var(--serif); font-weight: 400; font-size: 25px; line-height: 1; color: var(--gold); }
+.nums span { font-weight: 700; font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--chalk-2); margin-top: 4px; }
+
+/* ---------- the cream sheet ---------- */
+.sheet { margin: 18px -18px 0; background: var(--cream); color: var(--ink); border-radius: 22px 22px 0 0; padding: 18px 18px 40px; box-shadow: 0 -18px 40px -20px rgba(0,0,0,.7); }
+form { display: grid; gap: 10px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+input[type=email] { font: 500 16.5px/1.2 var(--sans); color: var(--ink); background: #FFFBF4; border: 1.5px solid var(--cream-2); border-radius: 12px; padding: 0 15px; height: 52px; width: 100%; outline: none; -webkit-appearance: none; }
+input[type=email]::placeholder { color: #9A8D7A; }
+input[type=email]:focus { border-color: var(--gold-ink); box-shadow: 0 0 0 3px rgba(242,189,75,.35); }
+button { font: 700 14.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; height: 54px; width: 100%; border: 0; border-radius: 12px; cursor: pointer;
+  background: var(--ground); color: var(--gold); box-shadow: 0 2px 0 #000; -webkit-tap-highlight-color: transparent; }
+button:active { transform: translateY(1px); box-shadow: none; background: #000; }
+button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+button:disabled { opacity: .7; cursor: progress; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+input[aria-invalid=true] { border-color: var(--gold-ink); }
+.err { font-size: 14px; line-height: 1.35; color: var(--ink); text-align: center; margin: 0 4px; font-weight: 700; }
+.err[hidden] { display: none; }
+.fine { font-size: 12.5px; line-height: 1.4; color: var(--ink-2); text-align: center; margin: 2px 6px 0; }
+
+/* what is inside */
+.inside { margin-top: 34px; text-align: left; }
+.proof, .sign { text-align: left; }
+.inside .label { color: var(--gold-ink); }
+.inside h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.12; margin: 8px 0 6px; letter-spacing: -.01em; text-wrap: balance; }
+.list { list-style: none; margin: 10px 0 0; padding: 0; }
+.list li { display: grid; grid-template-columns: 40px 1fr; gap: 6px; padding: 13px 0 14px; border-top: 1px solid var(--cream-2); }
+.list li:last-child { border-bottom: 1px solid var(--cream-2); }
+.list .n { font-family: var(--serif); font-size: 30px; line-height: .95; color: var(--gold-ink); }
+.list .t { font-family: var(--serif); font-weight: 600; font-size: 18.5px; line-height: 1.2; }
+.list .d { font-size: 14px; line-height: 1.4; color: var(--ink-2); margin-top: 3px; }
+.proof { margin-top: 26px; background: var(--ground); color: var(--chalk); border-radius: 16px; padding: 18px 16px 16px; background-image: var(--grain); }
+.proof .label { color: var(--gold); }
+.rows { display: grid; gap: 8px; margin: 12px 0 10px; }
+.rows .r { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 8px; }
+.rows .k { font-weight: 700; font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--chalk-2); }
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.chips span { text-align: center; font-weight: 700; font-size: 14.5px; padding: 6px 0 5px; border-radius: 7px; border: 1.5px solid var(--chalk-line); color: var(--chalk-2); }
+.chips.after span { border-color: var(--gold); color: var(--gold); }
+.proof .note { font-size: 12.5px; color: var(--chalk-2); margin: 0; }
+.sign { display: flex; align-items: center; gap: 10px; margin-top: 26px; }
+.sign img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.sign span { font-family: var(--hand); font-weight: 700; font-size: 30px; line-height: 1; color: var(--gold-ink); }
+
+/* ---------- desktop ---------- */
+@media (min-width: 900px) {
+  body { background: radial-gradient(70% 70% at 28% 30%, rgba(242,189,75,.13), transparent 65%), var(--grain), var(--ground); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; min-height: 100vh; }
+  .hero { padding: 64px 0; text-align: left; display: contents; }
+  .art-col { display: grid; place-items: center; }
+  .cover-wrap { margin: 0; }
+  .cover-wrap::before { inset: -10% -18%; }
+  .cover { width: 340px; padding: 26px 24px 22px 34px; transform: rotate(-5deg); border-radius: 6px 16px 16px 6px; }
+  .cover::after { inset: 12px 12px 12px 20px; }
+  .cover .k { font-size: 12px; } .cover .t { font-size: 37px; margin-top: 10px; } .cover .foot { font-size: 12px; margin-top: 8px; }
+  .top { justify-content: flex-start; }
+  .art-col .top { display: none; }
+  .top.desk { display: flex; }
+  .sheet { margin: 28px 0 0; }
+  h1 { font-size: 48px; margin: 22px 0 0; max-width: 13em; }
+  .sub { display: block; font-family: var(--serif); font-size: 19px; line-height: 1.45; color: var(--chalk-2); margin: 16px 0 0; max-width: 28em; }
+  .nums { justify-content: flex-start; gap: 38px; margin-top: 24px; }
+  .nums b { font-size: 34px; }
+  .sheet { border-radius: 20px; padding: 22px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.9); }
+  .sheet .inside, .sheet .sign { display: none; }
+  .below { background: var(--cream); color: var(--ink); border-radius: 28px 28px 0 0; padding: 64px 48px 72px; }
+  .below .in { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; }
+  .below .inside { margin: 0; }
+  .below .list { display: grid; grid-template-columns: 1fr; }
+  .below .proof { margin: 0; align-self: start; }
+}
+@media (max-width: 899px) { .below { display: none; } }
+.arr { width: 1.05em; height: 1.05em; vertical-align: -.16em; margin-left: .15em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+b, strong { font-weight: 650; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="art-col">
+    <div class="hero" style="padding-bottom:0">
+      <div class="top"><img src="ethan.jpg" alt=""><span class="label">Free guide from <b>Ethan Tan</b></span></div>
+    </div>
+    <div class="cover-wrap" aria-hidden="true">
+      <div class="cover">
+        <div class="k">A reel guide</div>
+        <div class="t">From 48 views to <em>1.6 million</em></div>
+        <img class="art" src="art/climb.webp" alt="" width="760" height="647">
+        <div class="foot"><span>Ethan Tan</span><b>V1</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="copy">
+      <div class="top desk"><img src="ethan.jpg" alt=""><span class="label">Free guide from <b>Ethan Tan</b></span></div>
+      <h1>Get the 4 steps that took my reels from <em>48 views</em> to <em>1.6 million</em></h1>
+      <p class="sub">A free visual guide with my tools for each step and a first prompt to paste into Claude.</p>
+      <ul class="nums" aria-label="What the guide holds">
+        <li><b>4</b><span>Steps</span></li>
+        <li><b>11</b><span>To-dos</span></li>
+        <li><b>1</b><span>Prompt</span></li>
+      </ul>
+      <div class="sheet">
+        <form id="get" action="guide/index.html" novalidate>
+          <label class="vh" for="email">Your email</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required>
+          <button type="submit" id="go">Get the free guide <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+          <p class="err" id="err" role="alert" hidden></p>
+          <p class="fine">I'll also email you now and then about what I'm learning about making reels. Unsubscribe anytime. <a href="https://amplifier.so/privacy#guide-sign-ups" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Privacy</a></p>
+        </form>
+        <div class="inside">
+          <div class="label">What's inside</div>
+          <h2>Four steps, my tools, and a first prompt</h2>
+          <ol class="list">
+            <li><span class="n">1</span><div><div class="t">Find what already works</div><div class="d">Know your message. Then find reels on it with 5 times the account's normal views.</div></div></li>
+            <li><span class="n">2</span><div><div class="t">Try looks until one feels right</div><div class="d">I tested about 20. Make a whole reel in each look before you choose.</div></div></li>
+            <li><span class="n">3</span><div><div class="t">Write the script with Claude</div><div class="d">Bring notes and winning scripts. Make the first 3 seconds strong.</div></div></li>
+            <li><span class="n">4</span><div><div class="t">Let Claude build the video</div><div class="d">Pictures, voice and edit. Then test a few versions as trial reels.</div></div></li>
+            <li><span class="n">+</span><div><div class="t">A first prompt for Claude</div><div class="d">Ready to copy. Claude writes your first script with you.</div></div></li>
+          </ol>
+          <div class="proof">
+            <div class="label">Real view counts</div>
+            <div class="rows">
+              <div class="r"><span class="k">Early reels</span><div class="chips"><span>123</span><span>219</span><span>48</span><span>139</span></div></div>
+              <div class="r"><span class="k">After</span><div class="chips after"><span>341K</span><span>422K</span><span>1.3M</span><span>1.6M</span></div></div>
+            </div>
+            <p class="note">From a brand account I run, not from my personal account.</p>
+          </div>
+          <div class="sign"><img src="ethan.jpg" alt=""><span>Ethan</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- desktop: the inside of the guide on a cream sheet below the fold -->
+<section class="below" aria-label="What is inside">
+  <div class="in">
+    <div class="inside">
+      <div class="label">What's inside</div>
+      <h2>Four steps, my tools, and a first prompt</h2>
+      <ol class="list">
+        <li><span class="n">1</span><div><div class="t">Find what already works</div><div class="d">Know your message. Then find reels on it with 5 times the account's normal views.</div></div></li>
+        <li><span class="n">2</span><div><div class="t">Try looks until one feels right</div><div class="d">I tested about 20. Make a whole reel in each look before you choose.</div></div></li>
+        <li><span class="n">3</span><div><div class="t">Write the script with Claude</div><div class="d">Bring notes and winning scripts. Make the first 3 seconds strong.</div></div></li>
+        <li><span class="n">4</span><div><div class="t">Let Claude build the video</div><div class="d">Pictures, voice and edit. Then test a few versions as trial reels.</div></div></li>
+        <li><span class="n">+</span><div><div class="t">A first prompt for Claude</div><div class="d">Ready to copy. Claude writes your first script with you.</div></div></li>
+      </ol>
+    </div>
+    <div>
+      <div class="proof">
+        <div class="label">Real view counts</div>
+        <div class="rows">
+          <div class="r"><span class="k">Early reels</span><div class="chips"><span>123</span><span>219</span><span>48</span><span>139</span></div></div>
+          <div class="r"><span class="k">After</span><div class="chips after"><span>341K</span><span>422K</span><span>1.3M</span><span>1.6M</span></div></div>
+        </div>
+        <p class="note">From a brand account I run, not from my personal account.</p>
+      </div>
+      <div class="sign"><img src="ethan.jpg" alt=""><span>Ethan</span></div>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const C = window.REEL_CONFIG, R = window.REEL;
+  const form = document.getElementById('get'), input = document.getElementById('email'), btn = document.getElementById('go'), err = document.getElementById('err');
+  const label = btn.innerHTML, guide = R.withSource('guide/index.html');
+  const say = msg => { err.textContent = msg; err.hidden = !msg; };
+  const valid = v => /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v) && input.checkValidity();
+  input.addEventListener('input', () => { input.removeAttribute('aria-invalid'); say(''); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!valid(email)) { input.setAttribute('aria-invalid', 'true'); say('Please check your email address.'); input.focus(); return; }
+    if (!C.API_BASE) { location.href = guide; return; }              // review mode: no backend yet
+    btn.disabled = true; btn.textContent = 'One moment…'; say('');
+    try {
+      const r = await R.post('/api/leads/v1/signup', { email, resource: C.RESOURCE, source: R.source, consent_version: C.CONSENT_VERSION });
+      if (r.ok && r.data.token) { R.saveSignup(r.data.token); location.href = guide; return; }
+      say("That didn't go through. Please try again.");
+    } catch (x) { say("That didn't go through. Check your connection and try again."); }
+    btn.disabled = false; btn.innerHTML = label;
+  });
+})();
+</script>
+</body>
+</html>

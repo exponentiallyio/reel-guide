@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15110D">
+<title>From 48 Views to 1.6 Million · Ethan Tan's reel guide, Version 1</title>
+<link rel="icon" href="../ethan.jpg">
+<script src="../config.js"></script>
+<script>
+// Soft gate: with a backend set and no stored sign-up, send the visitor to the landing page (keeping ?s=).
+if (window.REEL_CONFIG.API_BASE && window.REEL.readSignup() === null) location.replace(window.REEL.withSource('../index.html'));
+</script>
+<style>
+/* The reel guide, version 1: the hand-out v3 as a web page, in the look of his reels:
+   warm near-black, chalk-white drawings, one gold, cream for reading. Feedback posts to API_BASE (config.js). */
+@font-face { font-family: "Grotesk"; src: url(../fonts/SchibstedGrotesk-Variable.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Serif"; src: url(../fonts/SourceSerif4-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Serif"; src: url(../fonts/SourceSerif4-Italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Serif"; src: url(../fonts/SourceSerif4-Bold.woff2) format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hand"; src: url(../fonts/Caveat-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+/* metric-matched fallbacks (widths measured against Arial and Georgia), so the page does not jump when the fonts arrive */
+@font-face { font-family: "Grotesk fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica Neue"); font-weight: 400; size-adjust: 104.1%; ascent-override: 93.9%; descent-override: 24.8%; line-gap-override: 0%; }
+@font-face { font-family: "Grotesk fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Neue Bold"); font-weight: 700 900; size-adjust: 101.1%; ascent-override: 96.6%; descent-override: 25.5%; line-gap-override: 0%; }
+@font-face { font-family: "Serif fallback"; src: local("Georgia"); font-weight: 400; size-adjust: 100.8%; ascent-override: 102.8%; descent-override: 33.2%; line-gap-override: 0%; }
+@font-face { font-family: "Serif fallback"; src: local("Georgia Italic"), local("Georgia-Italic"); font-weight: 400; font-style: italic; size-adjust: 91.9%; ascent-override: 112.7%; descent-override: 36.5%; line-gap-override: 0%; }
+@font-face { font-family: "Serif fallback"; src: local("Georgia Bold"), local("Georgia-Bold"); font-weight: 600 700; size-adjust: 89.2%; ascent-override: 116.1%; descent-override: 37.6%; line-gap-override: 0%; }
+
+:root { color-scheme: light;
+  --ground: #15110D; --ground-2: #1F1913; --chalk: #F3EAD6; --chalk-2: rgba(243,234,214,.68); --chalk-3: rgba(243,234,214,.42); --chalk-line: rgba(243,234,214,.14);
+  --gold: #F2BD4B; --gold-ink: #8A5F0E; --cream: #F5EDDF; --cream-2: #EADFCB; --paper: #FFFBF4; --ink: #231C15; --ink-2: #6B5E4E;
+  --serif: "Serif", "Serif fallback", Georgia, serif; --sans: "Grotesk", "Grotesk fallback", Arial, sans-serif; --hand: "Hand", "Bradley Hand", cursive;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .8 0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 54px; background: var(--cream); }
+body { margin: 0; color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5; letter-spacing: -.004em; -webkit-font-smoothing: antialiased; background: var(--cream); }
+p { margin: 0 0 .8em; }
+b { font-weight: 700; }
+img { max-width: 100%; }
+.col { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+.label { font-weight: 700; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-ink); }
+.dark .label, .label.on-dark, .card .top .label, .lst.want .label { color: var(--gold); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.dark { background: var(--grain), var(--ground); color: var(--chalk); }
+
+/* ---------- sticky bar ---------- */
+.bar { position: sticky; top: 0; z-index: 9; background: rgba(21,17,13,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--chalk-line); }
+.bar .in { max-width: 720px; margin: 0 auto; padding: 0 12px 0 20px; height: 46px; display: flex; align-items: center; gap: 4px; }
+.bar .me { font-weight: 700; font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--chalk-2); margin-right: auto; white-space: nowrap; text-decoration: none; }
+.bar .me b { color: var(--gold); font-weight: 700; }
+.bar a.s { font-family: var(--serif); font-size: 17px; color: var(--chalk-3); text-decoration: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; }
+.bar a.s.on { color: var(--ground); background: var(--gold); }
+.bar a.s.p { width: auto; padding: 0 10px; border-radius: 999px; font-family: var(--sans); font-weight: 700; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; padding: 30px 0 34px; color: var(--chalk);
+  background: radial-gradient(90% 55% at 70% 0%, rgba(242,189,75,.16), transparent 65%), var(--grain), var(--ground); }
+.hero .from { display: flex; align-items: center; gap: 10px; }
+.hero .from img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1.5px rgba(242,189,75,.5); }
+.hero .from .n { font-weight: 700; font-size: 14px; color: var(--chalk); line-height: 1.15; }
+.hero .from .h { font-size: 12.5px; color: var(--chalk-2); }
+.hero .art { display: block; width: 74%; max-width: 440px; height: auto; margin: 14px auto 4px; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 9.2vw, 52px); line-height: 1.06; letter-spacing: -.018em; margin: 0; text-wrap: balance; }
+h1 em { font-style: italic; color: var(--gold); white-space: nowrap; }
+.ver { margin-top: 14px; font-weight: 700; font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--chalk-2); }
+.ver b { color: var(--gold); font-weight: 700; display: block; margin-top: 6px; }
+.counts { margin-top: 24px; display: grid; gap: 8px; }
+.counts .r { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 8px; }
+.counts .k { font-weight: 700; font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--chalk-2); }
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.chips span { text-align: center; font-weight: 700; font-size: 15px; padding: 7px 0 6px; border-radius: 8px; border: 1.5px solid var(--chalk-line); color: var(--chalk-2); }
+.chips.after span { border-color: var(--gold); color: var(--gold); }
+.hero .note { font-size: 12.5px; color: var(--chalk-2); margin: 10px 0 0; }
+
+/* ---------- intro (cream) ---------- */
+.intro { padding: 40px 0 8px; }
+.standfirst { font-family: var(--serif); font-size: 22px; line-height: 1.4; margin: 12px 0 0; }
+.lead.drop::first-letter { float: left; font-size: 74px; line-height: .8; padding: 7px 9px 0 0; color: var(--gold-ink); font-weight: 400; }
+.toc { list-style: none; margin: 26px 0 0; padding: 0; display: grid; }
+.toc a { display: grid; grid-template-columns: 46px 1fr 18px; gap: 6px; align-items: start; padding: 15px 0 16px; border-top: 1px solid var(--cream-2); color: inherit; text-decoration: none; }
+.toc li:last-child a { border-bottom: 1px solid var(--cream-2); }
+.toc .n { font-family: var(--serif); font-size: 34px; line-height: .9; color: var(--gold-ink); }
+.toc .t { font-family: var(--serif); font-weight: 600; font-size: 19px; line-height: 1.2; }
+.toc .d { font-size: 14px; line-height: 1.4; color: var(--ink-2); margin-top: 3px; }
+.toc .go { color: var(--gold-ink); font-size: 16px; margin-top: 3px; }
+
+/* ---------- steps ---------- */
+.step { padding: 56px 0 8px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; }
+.run { font-family: var(--serif); font-size: 14px; color: var(--gold-ink); }
+.run i { font-style: normal; color: #B8AA93; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(29px, 8vw, 40px); line-height: 1.08; letter-spacing: -.015em; margin: 10px 0 12px; text-wrap: balance; }
+.lead { font-family: var(--serif); font-size: 18.5px; line-height: 1.5; color: var(--ink); margin: 0 0 22px; }
+
+/* the dark card: one thing to remember */
+.card { border-radius: 20px; overflow: hidden; margin: 0 -6px 22px; box-shadow: 0 24px 40px -28px rgba(35,28,21,.7); }
+.card .top { background: var(--grain), var(--ground); color: var(--chalk); padding: 18px 18px 20px; position: relative; }
+.card .art { display: block; width: 100%; height: auto; margin: 4px 0 6px; }
+.card .big { font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: .95; letter-spacing: -.02em; color: var(--gold); }
+.card .big small { font-size: .42em; letter-spacing: 0; font-style: italic; color: var(--gold); margin-left: 4px; }
+.card .say { font-family: var(--serif); font-size: 18px; line-height: 1.38; margin: 8px 0 0; color: var(--chalk); }
+.card .cap { font-size: 13.5px; line-height: 1.42; color: var(--chalk-2); margin: 12px 0 0; }
+.card .low { background: var(--paper); padding: 16px 18px 18px; }
+.card .low .label { margin-bottom: 8px; display: block; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pair.one { grid-template-columns: 1fr; }
+.pair.one > div { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+.pair.one p { margin: 0; }
+.pair > div { border-left: 2px solid var(--gold); padding: 2px 0 2px 11px; }
+.pair .v { font-family: var(--serif); font-size: 28px; line-height: 1; color: var(--gold-ink); }
+.pair p { font-size: 13.5px; line-height: 1.38; color: var(--ink-2); margin: 5px 0 0; }
+
+/* checklist: a notebook to-do */
+.do { list-style: none; margin: 0 0 22px; padding: 0; }
+.do li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 11px 0 12px; border-bottom: 1px solid var(--cream-2); font-size: 16px; line-height: 1.45; }
+.do li:first-child { border-top: 1px solid var(--cream-2); }
+.do li::before { content: ""; width: 19px; height: 19px; margin-top: 2px; border: 1.8px solid var(--gold-ink); border-radius: 4px 6px 5px 7px; transform: rotate(-3deg); background: var(--paper); }
+.do li:nth-child(even)::before { transform: rotate(2deg); border-radius: 6px 4px 7px 5px; }
+.do em { display: block; font-family: var(--serif); font-style: italic; color: var(--ink-2); margin-top: 4px; font-size: 15.5px; }
+.dolabel { display: flex; justify-content: space-between; align-items: baseline; margin: 4px 0 10px; }
+.dolabel .hand { font-family: var(--hand); font-weight: 700; font-size: 20px; color: var(--gold-ink); }
+
+/* figure on paper */
+.paperfig { background: var(--paper); border: 1px solid var(--cream-2); border-radius: 16px; padding: 16px 16px 15px; margin: 0 0 22px; }
+.paperfig .label { display: block; margin-bottom: 10px; }
+.paperfig .cap { font-size: 13.5px; color: var(--ink-2); margin: 10px 0 0; }
+table.track { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.track th { text-align: left; font-weight: 700; font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); padding: 0 6px 7px 0; border-bottom: 1.5px solid var(--ink); }
+table.track td { padding: 0 6px 0 0; height: 36px; border-bottom: 1px solid var(--cream-2); }
+table.track tr.eg td { font-family: var(--hand); font-weight: 700; font-size: 21px; color: var(--ink-2); }
+table.track tr.eg td.x { color: var(--gold-ink); }
+
+/* tools */
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding-bottom: 6px; }
+.tools .label { margin-right: 6px; }
+.tool { font-weight: 650; font-size: 13px; color: var(--ink); background: transparent; border: 1.5px solid var(--cream-2); border-radius: 999px; padding: 5px 12px 4px; }
+.tool i { font-style: normal; font-weight: 400; color: var(--ink-2); }
+
+/* pull quote */
+.pull { margin: 4px 0 26px; padding: 2px 0 2px 18px; border-left: 2px solid var(--gold); }
+.pull q { quotes: none; display: block; font-family: var(--serif); font-style: italic; font-size: 24px; line-height: 1.25; letter-spacing: -.005em; color: var(--ink); }
+.pull p { font-size: 15px; line-height: 1.5; color: var(--ink-2); margin: 10px 0 0; }
+.dark .pull q, .card .top .pull q { color: var(--chalk); }
+.dark .pull p, .card .top .pull p { color: var(--chalk-2); }
+
+/* step 2 */
+.looks { display: block; width: 100%; height: auto; border-radius: 10px; }
+.lists { display: grid; gap: 10px; margin: 0 0 22px; }
+.lst { border-radius: 16px; padding: 15px 16px; }
+.lst.want { background: var(--grain), var(--ground); color: var(--chalk); }
+.lst.fail { background: transparent; border: 1.5px dashed #CDBFA6; }
+.lst .label { display: block; margin-bottom: 9px; }
+.lst.fail .label { color: var(--ink-2); }
+.lst ul { list-style: none; margin: 0; padding: 0; }
+.lst li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; padding: 3px 0; font-size: 15.5px; line-height: 1.4; }
+.lst.want li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-top: 8px; }
+.lst.fail li { color: var(--ink-2); }
+.lst.fail li::before { content: ""; width: 9px; height: 1.5px; background: #B9AA90; margin-top: 11px; }
+
+/* step 3 */
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.trio div { border: 1.5px solid var(--chalk-line); border-radius: 12px; padding: 10px 9px 11px; }
+.trio svg { width: 26px; height: 26px; stroke: var(--gold); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.trio span { display: block; font-weight: 700; font-size: 13px; line-height: 1.2; margin-top: 7px; color: var(--chalk); }
+.bring { list-style: none; margin: 0; padding: 0; }
+.bring li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--cream-2); }
+.bring li:first-child { border-top: 0; padding-top: 2px; }
+.bring svg { width: 26px; height: 26px; stroke: var(--gold-ink); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.bring .t { font-weight: 700; font-size: 15.5px; line-height: 1.25; }
+.bring .d { font-size: 14px; color: var(--ink-2); line-height: 1.4; }
+.length { position: relative; height: 64px; margin: 4px 4px 0; }
+.length .trk { position: absolute; left: 0; right: 0; top: 28px; height: 10px; border-radius: 5px; background: var(--cream-2); }
+.length .zone { position: absolute; top: 28px; height: 10px; left: 16.66%; width: 25%; background: var(--gold); border-radius: 5px; }
+.length .me { position: absolute; top: 0; left: 30%; transform: translateX(-30%); font-family: var(--hand); font-weight: 700; font-size: 20px; line-height: 1; color: var(--gold-ink); white-space: nowrap; }
+.length .me::after { content: ""; display: block; width: 2px; height: 22px; background: var(--ink); margin: 2px 0 0 30%; }
+.length .tick { position: absolute; top: 46px; white-space: nowrap; transform: translateX(-50%); font-size: 12px; color: var(--ink-2); }
+
+/* step 4 */
+.pipe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; counter-reset: p; }
+.pipe li { border: 1px solid var(--cream-2); border-radius: 12px; padding: 10px 11px 11px; background: var(--cream); counter-increment: p; }
+.pipe li::before { content: "0" counter(p); display: block; font-family: var(--serif); font-size: 22px; line-height: 1; color: var(--gold-ink); margin-bottom: 6px; }
+.pipe span { font-weight: 700; font-size: 14.5px; line-height: 1.25; }
+.you { display: grid; grid-template-columns: 26px 1fr; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--cream-2); font-size: 14.5px; line-height: 1.45; }
+.you svg { width: 24px; height: 24px; stroke: var(--gold-ink); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.trialflow { display: grid; grid-template-columns: 1fr 22px 1fr; gap: 6px; align-items: stretch; margin-top: 14px; }
+.trialflow .c { border: 1.5px solid var(--chalk-line); border-radius: 12px; padding: 10px 10px; font-size: 13px; line-height: 1.3; color: var(--chalk-2); }
+.trialflow .c b { display: block; font-size: 14.5px; color: var(--chalk); }
+.trialflow .c.win { border-color: var(--gold); }
+.trialflow .c.win b { color: var(--gold); }
+.trialflow .a { align-self: center; text-align: center; color: var(--gold); font-size: 16px; }
+
+/* ---------- the prompt (dark) ---------- */
+.promptsec { padding: 60px 0 56px; margin-top: 48px; border-radius: 26px 26px 0 0; }
+.promptsec .run { color: var(--gold); } .promptsec .run i { color: var(--chalk-3); }
+.promptsec .lead { color: var(--chalk); }
+.how { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 0; }
+.how li { display: grid; grid-template-columns: 42px 1fr; gap: 6px; padding: 13px 0; border-top: 1px solid var(--chalk-line); font-size: 16px; line-height: 1.42; color: var(--chalk-2); }
+.how li:last-child { border-bottom: 1px solid var(--chalk-line); }
+.how .n { font-family: var(--serif); font-size: 30px; line-height: .95; color: var(--gold); }
+.how b { color: var(--chalk); }
+mark { background: var(--gold); color: var(--ground); border-radius: 3px; padding: 0 3px; }
+.will { background: var(--ground-2); border: 1px solid var(--chalk-line); border-radius: 18px; padding: 18px 18px 6px; margin-bottom: 24px; }
+.will .label { display: block; margin-bottom: 12px; }
+.will ol { list-style: none; margin: 0; padding: 0; }
+.will li { display: grid; grid-template-columns: 36px 1fr; gap: 6px; padding: 0 0 14px; }
+.will .n { font-family: var(--serif); font-style: italic; font-size: 24px; line-height: 1; color: var(--gold); }
+.will .t { font-weight: 700; font-size: 15.5px; color: var(--chalk); line-height: 1.25; }
+.will .d { font-size: 14px; color: var(--chalk-2); line-height: 1.4; margin-top: 2px; }
+.key { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; margin: 0 0 30px; }
+.key svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-top: 2px; }
+.key p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--chalk-2); }
+.key b { color: var(--chalk); }
+
+.sheet { background: var(--paper); color: var(--ink); border-radius: 16px; box-shadow: 0 30px 50px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(0,0,0,.2); margin: 0 -6px; }
+.sheethead { position: sticky; top: 46px; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 16px; background: var(--paper); border-bottom: 1px solid var(--cream-2); border-radius: 16px 16px 0 0; }
+.sheethead .label { color: var(--gold-ink); }
+.btn { font: 700 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; border: 0; border-radius: 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; text-align: center; text-decoration: none; display: inline-block; }
+.btn.copy { background: var(--ground); color: var(--gold); padding: 0 16px; height: 40px; }
+.btn.copy.done { background: var(--cream-2); color: var(--gold-ink); }
+pre { margin: 0; padding: 16px 16px 20px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.8px; line-height: 1.62; white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text;
+}
+pre b { color: var(--gold-ink); }
+pre mark { background: rgba(242,189,75,.55); color: var(--ink); }
+.btn.big { display: block; width: 100%; height: 56px; font-size: 14px; margin-top: 18px; }
+.btn.big.copy { background: var(--gold); color: var(--ground); }
+.btn.big.copy.done { background: var(--ground-2); color: var(--gold); box-shadow: inset 0 0 0 1.5px var(--gold); }
+.btn.ghost { background: transparent; color: var(--chalk); box-shadow: inset 0 0 0 1.5px var(--chalk-line); margin-top: 10px; display: none; line-height: 56px; }
+.btn.ghost.show { display: block; }
+.status { font-size: 13.5px; color: var(--chalk-2); min-height: 1.3em; margin: 10px 2px 0; }
+.details { margin-top: 30px; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; }
+.details img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.details p { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.35; color: var(--chalk); }
+.details .hand { font-family: var(--hand); font-weight: 700; font-size: 28px; color: var(--gold); line-height: 1; display: block; margin-top: 4px; }
+
+/* ---------- next + feedback ---------- */
+.next { padding: 56px 0 10px; }
+.next .nextcard { display: grid; gap: 4px; }
+.next .art { display: block; width: 62%; max-width: 300px; height: auto; margin: 0 0 6px -10px; }
+.next h2 { margin-top: 6px; }
+.btn.follow { display: block; width: 100%; height: 56px; line-height: 56px; background: var(--ground); color: var(--gold); font-size: 14px; }
+.end { padding: 56px 0 64px; }
+.end .col { border-top: 1px solid var(--chalk-line); padding-top: 48px; }
+.end h2 { color: var(--chalk); }
+.end .sub { font-family: var(--serif); font-size: 18px; color: var(--chalk-2); margin: 0 0 22px; }
+fieldset { border: 0; margin: 0 0 22px; padding: 0; min-width: 0; }
+legend { padding: 0; margin: 0 0 10px; }
+.rate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rate input { position: absolute; opacity: 0; pointer-events: none; }
+.rate label { display: grid; place-items: center; text-align: center; min-height: 58px; padding: 8px 6px; border: 1.5px solid var(--chalk-line); border-radius: 12px; font-family: var(--serif); font-size: 17px; line-height: 1.15; color: var(--chalk); cursor: pointer; }
+.rate input:focus-visible + label { border-color: var(--gold); }
+.rate input:checked + label { border-color: var(--gold); color: var(--gold); background: rgba(242,189,75,.08); }
+.q { display: block; font-family: var(--serif); font-size: 19px; line-height: 1.3; color: var(--chalk); margin: 0 0 10px; }
+.q small { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--chalk-3); margin-left: 6px; }
+textarea { font: 400 16px/1.45 var(--sans); color: var(--chalk); width: 100%; min-height: 120px; resize: none; background: var(--ground-2); border: 1.5px solid var(--chalk-line); border-radius: 12px; padding: 12px 14px; outline: none; }
+textarea::placeholder { color: var(--chalk-3); }
+textarea:focus { border-color: var(--gold); }
+.btn.send { display: block; width: 100%; height: 56px; margin-top: 14px; background: var(--gold); color: var(--ground); font-size: 14px; }
+.btn:focus-visible, .rate input:focus-visible + label, .toc a:focus-visible, .bar a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.btn:active { transform: translateY(1px); filter: brightness(.92); }
+.btn:disabled { opacity: .7; cursor: progress; }
+.fberr { font-size: 14.5px; line-height: 1.4; color: var(--chalk); font-weight: 700; margin: 12px 2px 0; }
+.fberr[hidden] { display: none; }
+.thanks { display: none; font-family: var(--serif); font-size: 24px; color: var(--gold); }
+.end.sent form { display: none; }
+.end.sent .thanks { display: block; }
+.end .sig { display: flex; align-items: center; gap: 10px; margin-top: 40px; color: var(--chalk-2); font-size: 12.5px; }
+.end .sig span { font-family: var(--hand); font-weight: 700; font-size: 28px; color: var(--gold); line-height: 1; }
+
+/* ---------- desktop ---------- */
+@media (min-width: 900px) {
+  .col { max-width: 1000px; padding: 0 40px; }
+  .bar .in { max-width: 1000px; padding: 0 32px 0 40px; }
+  .hero { padding: 56px 0 60px; background: radial-gradient(60% 80% at 78% 30%, rgba(242,189,75,.16), transparent 65%), var(--grain), var(--ground); }
+  .hero .col { display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px 56px; align-items: center; }
+  .hero .from { grid-column: 1 / -1; }
+  .hero .art { grid-column: 2; grid-row: 2 / span 2; width: 100%; margin: 0; }
+  .hero .tt { grid-column: 1; grid-row: 2; }
+  .hero .cc { grid-column: 1; grid-row: 3; }
+  .intro .col, .step .col, .next .col { max-width: 1000px; }
+  .intro .col { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; }
+  .toc { margin-top: 0; }
+  .step .col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; align-items: start; }
+  .step .head, .step h2, .step .lead { grid-column: 1 / -1; }
+  .step .lead { max-width: 36em; }
+  .step .left { grid-column: 1; } .step .right { grid-column: 2; }
+  .card { margin: 0 0 22px; }
+  .lists { grid-template-columns: 1fr 1fr; }
+  .promptsec .col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+  .promptsec .head, .promptsec h2, .promptsec .lead { grid-column: 1 / -1; }
+  .promptsec .lead { max-width: 36em; }
+  .sheet { margin: 0; }
+  .promptsec .col > div:nth-of-type(2) { position: sticky; top: 70px; align-self: start; }
+  .next .col { display: grid; grid-template-columns: 300px 1fr; gap: 0 48px; align-items: center; }
+  .next .art { width: 100%; margin: 0; }
+  .end .col { max-width: 720px; }
+}
+.arr { width: 1.05em; height: 1.05em; vertical-align: -.16em; margin-left: .15em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+b, strong { font-weight: 650; }
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Sections"><div class="in">
+  <a class="me" href="#top">Reel guide <b>V1</b></a>
+  <a class="s" href="#step1" aria-label="Step 1">1</a>
+  <a class="s" href="#step2" aria-label="Step 2">2</a>
+  <a class="s" href="#step3" aria-label="Step 3">3</a>
+  <a class="s" href="#step4" aria-label="Step 4">4</a>
+  <a class="s p" href="#prompt">Prompt</a>
+</div></nav>
+
+<!-- ============ COVER ============ -->
+<header class="hero" id="top">
+  <div class="col">
+    <div class="from"><img src="../ethan.jpg" alt="Ethan Tan"><div><div class="n">Ethan Tan</div><div class="h">@ethan.tanx</div></div></div>
+    <img class="art" src="../art/climb.webp" alt="A reel with 48 views and an arrow to a gold reel with 1.6M views, drawn in chalk" width="760" height="647">
+    <div class="tt">
+      <h1>How my reels went from <em>48 views</em> to <em>1.6 million</em> without filming a single one</h1>
+      <div class="ver">The 4 steps, my tools, and a first prompt <b>Version 1 · December 2026</b></div>
+    </div>
+    <div class="cc">
+      <div class="counts">
+        <div class="r"><span class="k">Early reels</span><div class="chips"><span>123</span><span>219</span><span>48</span><span>139</span></div></div>
+        <div class="r"><span class="k">After</span><div class="chips after"><span>341K</span><span>422K</span><span>1.3M</span><span>1.6M</span></div></div>
+      </div>
+      <p class="note">Real view counts from a brand account I run, not from my personal account.</p>
+    </div>
+  </div>
+</header>
+
+<!-- ============ INTRO ============ -->
+<section class="intro">
+  <div class="col">
+    <div>
+      <div class="label">Before you start</div>
+      <p class="standfirst">I'm a coach, not a marketing expert. I have found one format that works so far. This is how I found it, in four steps.</p>
+    </div>
+    <ol class="toc">
+      <li><a href="#step1"><span class="n">1</span><div><div class="t">Find what already works</div><div class="d">Know your message. Then find reels on it with 5 times the account's normal views.</div></div><span class="go">&darr;</span></a></li>
+      <li><a href="#step2"><span class="n">2</span><div><div class="t">Try looks until one feels right</div><div class="d">I tested about 20. Make a whole reel in each look before you choose.</div></div><span class="go">&darr;</span></a></li>
+      <li><a href="#step3"><span class="n">3</span><div><div class="t">Write the script with Claude</div><div class="d">Bring notes and winning scripts. Make the first 3 seconds strong.</div></div><span class="go">&darr;</span></a></li>
+      <li><a href="#step4"><span class="n">4</span><div><div class="t">Let Claude build the video</div><div class="d">Pictures, voice and edit. Then test a few versions as trial reels.</div></div><span class="go">&darr;</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ STEP 1 ============ -->
+<section class="step" id="step1">
+  <div class="col">
+    <div class="head"><span class="label">Step 1</span><span class="run">01 <i>/ 04</i></span></div>
+    <h2>Know your message, then find what already works</h2>
+    <p class="lead drop">Start with what you want to say. Then look for reels on that subject that did far better than usual for their account. Those are called <b>outliers</b>.</p>
+
+    <div class="left">
+      <div class="card">
+        <div class="top">
+          <span class="label">What an outlier looks like</span>
+          <img class="art" src="../art/outlier.webp" alt="Five reels drawn in chalk: four with 20K views, one gold reel with 300K" width="760" height="341" loading="lazy">
+          <div class="big">5x</div>
+          <p class="say">At least 5 times the views that account normally gets</p>
+          <p class="cap">This account's reels usually get about 20,000 views. One got 300,000.</p>
+        </div>
+        <div class="low">
+          <div class="pair one"><div><div class="v">100K+</div><p>Six figures in views, and a lot of comments</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="dolabel"><span class="label">Do this</span><span class="hand">4 to-dos</span></div>
+      <ul class="do">
+        <li><span><b>Write down your message.</b> What problem do you help with, and what change do you want for the person watching? <em>Mine: showing people a different way of living, and what that does for their relationships.</em></span></li>
+        <li><span><b>Find 5 to 10 accounts</b> on your topic that each have an outlier.</span></li>
+        <li><span><b>Keep the ones that fit your kind of video.</b> Mine have no one filmed on camera, which people call faceless. So I skip outliers that only work because of the person on screen.</span></li>
+        <li><span><b>Watch each one and ask:</b> can I see a way to adapt this for my message? If yes, save it.</span></li>
+      </ul>
+      <div class="paperfig">
+        <span class="label">Note two numbers for each account</span>
+        <table class="track">
+          <tr><th style="width:32%">Account</th><th>Normal views</th><th>Outlier</th><th style="width:14%">Times</th></tr>
+          <tr class="eg"><td>Example</td><td>20,000</td><td>300,000</td><td class="x">15x</td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+        </table>
+        <p class="cap">The two numbers tell you whether it is a real outlier or just a big account.</p>
+      </div>
+      <div class="tools"><span class="label">Tools</span><span class="tool">Instagram</span><span class="tool">Sandcastles <i>sandcastles.ai</i></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 2 ============ -->
+<section class="step" id="step2">
+  <div class="col">
+    <div class="head"><span class="label">Step 2</span><span class="run">02 <i>/ 04</i></span></div>
+    <h2>Try looks until one feels right</h2>
+    <p class="lead">This step comes down to taste, and it takes a while. I tried about 20 looks, from big movie style to hand-drawn to cartoon, before one felt like mine.</p>
+
+    <div class="left">
+      <div class="card">
+        <div class="top">
+          <span class="label">How many I tried</span>
+          <img class="art" src="../art/looks.webp" alt="One gold reel fanning out into many reels, drawn in chalk" width="760" height="352" loading="lazy">
+          <div class="big">20 <small>looks</small></div>
+          <p class="say">before one felt like mine</p>
+        </div>
+        <div class="low">
+          <span class="label">The same picture in eight looks</span>
+          <img class="looks" src="../looks8.jpg" alt="One scene drawn in eight different styles" width="1000" height="500" loading="lazy">
+          <p class="cap" style="color:var(--ink-2);font-size:13.5px;margin:10px 0 0">Sample looks, not mine. A look changes how the whole reel feels.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="lists">
+        <div class="lst want"><span class="label">The look I wanted</span><ul><li>Feels like my own</li><li>Can carry many kinds of content</li><li>Works with no one filmed on camera</li></ul></div>
+        <div class="lst fail"><span class="label">Why a look fails</span><ul><li>Fiddly and hard to get right</li><li>Just doesn't look good</li><li>Costs too much to make</li><li>Too limiting, or too abstract</li></ul></div>
+      </div>
+      <div class="dolabel"><span class="label">Do this</span><span class="hand">4 to-dos</span></div>
+      <ul class="do">
+        <li><span><b>Collect pictures you like</b> and save reels whose style you like.</span></li>
+        <li><span><b>Give those to an AI picture tool</b> and ask it to draw your characters and scenes in that style.</span></li>
+        <li><span><b>Make a whole reel in each look,</b> not only pictures. It took me several tests to see which ones worked.</span></li>
+        <li><span><b>Choose after testing</b> a few looks on the kind of video you want to make.</span></li>
+      </ul>
+      <div class="tools"><span class="label">Tools</span><span class="tool">Midjourney <i>for ideas</i></span><span class="tool">Saved reels</span><span class="tool">ChatGPT images</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 3 ============ -->
+<section class="step" id="step3">
+  <div class="col">
+    <div class="head"><span class="label">Step 3</span><span class="run">03 <i>/ 04</i></span></div>
+    <h2>Write the script by chatting with Claude</h2>
+    <p class="lead">I tell Claude the topic and what I want to show, and ask for a first draft. Then we go back and forth. I bring the direction and the taste. Claude gives it shape and order.</p>
+
+    <div class="left">
+      <div class="card">
+        <div class="top">
+          <span class="label">Check the first 3 seconds</span>
+          <div class="big" style="margin-top:12px">3 <small>seconds</small></div>
+          <div class="trio">
+            <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="9" cy="9" r="1.3"/></svg><span>The picture</span></div>
+            <div><svg viewBox="0 0 24 24"><path d="M5 19l5-14 5 14M7 14h6M17 19v-7M15.5 12H19"/></svg><span>The words on screen</span></div>
+            <div><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>The sound</span></div>
+          </div>
+          <div class="pull" style="margin:18px 0 0"><q>All three have to be strong at the same moment.</q><p>This is where I lose the most viewers. If one is weak, I fix the opening before anything else.</p></div>
+        </div>
+        <div class="low">
+          <span class="label">Keep it short at first</span>
+          <div class="length">
+            <div class="trk"></div><div class="zone"></div>
+            <div class="me">Mine: about 18 seconds</div>
+            <span class="tick" style="left:0;transform:none">0</span><span class="tick" style="left:16.66%">10 s</span><span class="tick" style="left:41.66%">25 s</span><span class="tick" style="left:100%;transform:translateX(-100%)">60 s</span>
+          </div>
+          <p class="cap" style="color:var(--ink-2);font-size:13.5px;margin:8px 0 0">Start between 10 and 25 seconds. As you learn how to keep a viewer's attention, you can make them longer.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="paperfig">
+        <span class="label">What to bring to Claude</span>
+        <ul class="bring">
+          <li><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M9 11h6M9 15h6"/></svg><div><div class="t">Your raw notes</div><div class="d">However messy. Paste them in.</div></div></li>
+          <li><svg viewBox="0 0 24 24"><rect x="4" y="5" width="13" height="15" rx="2"/><path d="M8 3h11a1 1 0 0 1 1 1v13"/></svg><div><div class="t">Your past content</div><div class="d">Old posts and drafts from elsewhere.</div></div></li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 18V9M10 18V5M16 18v-7M21 18H3"/></svg><div><div class="t">Outlier scripts</div><div class="d">Search “Instagram transcript” to get a reel's words.</div></div></li>
+        </ul>
+      </div>
+      <div class="tools"><span class="label">Tools</span><span class="tool">Claude</span><span class="tool">A transcript site <i>for the reels you study</i></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 4 ============ -->
+<section class="step" id="step4">
+  <div class="col">
+    <div class="head"><span class="label">Step 4</span><span class="run">04 <i>/ 04</i></span></div>
+    <h2>Let Claude build the video</h2>
+    <p class="lead">I use Claude Code, which is Claude working on my own computer. I never open an editing app. I watch each draft and give notes until it is right.</p>
+
+    <div class="left">
+      <div class="paperfig">
+        <span class="label">What Claude Code does</span>
+        <ol class="pipe"><li><span>Makes the pictures</span></li><li><span>Turns them into clips</span></li><li><span>Makes the voices</span></li><li><span>Edits it together</span></li></ol>
+        <div class="you"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/></svg><span><b>You:</b> watch the draft, give notes, repeat. You still choose the voice, the design and the fonts.</span></div>
+      </div>
+      <div class="pull"><q>The best shortcut is a reference video.</q><p>If you find a reel with the format and style you want, give it to Claude. It works very well from a reference, and it saves you a lot of written instructions.</p></div>
+    </div>
+
+    <div class="right">
+      <div class="card">
+        <div class="top">
+          <span class="label">How I test with trial reels</span>
+          <img class="art" src="../art/trial.webp" alt="Three gold reels in a loop, drawn in chalk" width="760" height="406" loading="lazy">
+          <div class="big" style="font-size:54px">About a day</div>
+          <p class="say">to see which version did best</p>
+          <div class="trialflow">
+            <div class="c"><b>Two or three versions</b>posted as trial reels</div>
+            <div class="a"><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></div>
+            <div class="c win"><b>Share the best one</b>with everyone</div>
+          </div>
+        </div>
+      </div>
+      <div class="dolabel"><span class="label">Do this</span><span class="hand">3 to-dos</span></div>
+      <ul class="do">
+        <li><span><b>Ask for a tight edit,</b> with no dead space and nothing that isn't needed. The viewer should want to keep watching the whole way through.</span></li>
+        <li><span><b>Make two or three versions,</b> for example with a different opening.</span></li>
+        <li><span><b>Post them as trial reels.</b> That is an option Instagram gives you when you post. It shows the reel to people who don't follow you first.</span></li>
+      </ul>
+      <div class="tools"><span class="label">Tools</span><span class="tool">Claude Code</span><span class="tool">ChatGPT images</span><span class="tool">Vivix <i>for moving clips</i></span><span class="tool">ElevenLabs <i>for voices</i></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE PROMPT ============ -->
+<section class="promptsec dark" id="prompt">
+  <div class="col">
+    <div class="head"><span class="label">Your first prompt</span><span class="run">+</span></div>
+    <h2>A first prompt to paste into Claude</h2>
+    <p class="lead">Claude will ask you questions, study the reels you bring, and write the script with you. It ends with a build brief you can hand to Claude Code for step 4.</p>
+
+    <div>
+      <ol class="how">
+        <li><span class="n">1</span><span><b>Copy it</b> with the Copy button.</span></li>
+        <li><span class="n">2</span><span><b>Paste it into Claude.</b> Fill in the <mark>3 brackets</mark>, marked in gold.</span></li>
+        <li><span class="n">3</span><span><b>Answer its questions</b> one at a time. Claude guides you from there.</span></li>
+      </ol>
+      <div class="will">
+        <span class="label">What Claude will do with you</span>
+        <ol>
+          <li><span class="n">i</span><div><div class="t">Your message</div><div class="d">It asks you questions until it can say your message in two sentences.</div></div></li>
+          <li><span class="n">ii</span><div><div class="t">What already works</div><div class="d">You paste two or three outlier transcripts. It shows you how each one is built.</div></div></li>
+          <li><span class="n">iii</span><div><div class="t">Your version</div><div class="d">It gives you three ways to adapt what works to your message.</div></div></li>
+          <li><span class="n">iv</span><div><div class="t">The script</div><div class="d">A 10 to 25 second script in your words, with the first three seconds checked.</div></div></li>
+          <li><span class="n">v</span><div><div class="t">The build brief</div><div class="d">What to hand to Claude Code for step 4 of this guide.</div></div></li>
+        </ol>
+      </div>
+      <div class="key"><svg viewBox="0 0 24 24"><circle cx="8" cy="14" r="4"/><path d="M11 11l9-8M16 6l3 3M14 8l2 2"/></svg><p><b>One safety note: keep your keys off the chat.</b> The picture, voice and video tools each give you a key, which is a kind of password. Save your keys in a file on your own computer for Claude Code to read. Never paste a key into a chat.</p></div>
+    </div>
+
+    <div>
+      <div class="sheet" id="the-prompt">
+        <div class="sheethead"><span class="label">The prompt</span><button class="btn copy" type="button" data-copy>Copy</button></div>
+        <pre id="prompt-text" aria-label="The prompt"></pre>
+      </div>
+      <button class="btn big copy" type="button" data-copy data-long>Copy the whole prompt</button>
+      <a class="btn big ghost" id="open-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      <p class="status" id="status" aria-live="polite"></p>
+      <div class="details"><img src="../ethan.jpg" alt=""><div><p>If you want more detail on any step, reply DETAILS to my message on Instagram.</p><span class="hand">Ethan</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT'S NEXT ============ -->
+<section class="next dark" id="next" style="padding-bottom:0">
+  <div class="col">
+    <img class="art" src="../art/part2.webp" alt="part 2, drawn in chalk" width="760" height="483" loading="lazy">
+    <div>
+      <div class="label">What's next</div>
+      <h2>Part 2 of this series is coming on Instagram</h2>
+      <p class="lead" style="color:var(--chalk-2)">Follow me so you see it when it comes out.</p>
+      <a class="btn follow" href="https://www.instagram.com/ethan.tanx/" target="_blank" rel="noopener" style="background:var(--gold);color:var(--ground)">Follow @ethan.tanx</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEEDBACK ============ -->
+<section class="end dark" id="feedback">
+  <div class="col">
+    <div class="label">Your feedback</div>
+    <h2>How useful was this?</h2>
+    <p class="sub">It helps me make the next version better.</p>
+    <form id="fb-form" novalidate>
+      <fieldset>
+        <legend class="vh">How useful was this?</legend>
+        <div class="rate">
+          <input type="radio" name="useful" id="u1" value="not_really"><label for="u1">Not really</label>
+          <input type="radio" name="useful" id="u2" value="useful"><label for="u2">Useful</label>
+          <input type="radio" name="useful" id="u3" value="very_useful"><label for="u3">Very useful</label>
+        </div>
+      </fieldset>
+      <label class="q" for="better">What would make this better, or what should I cover next? <small>Optional</small></label>
+      <textarea id="better" name="better" placeholder="Write as much or as little as you like"></textarea>
+      <button class="btn send" type="submit" id="send">Send</button>
+      <p class="fberr" id="fberr" role="alert" hidden></p>
+    </form>
+    <p class="thanks">Thank you. I got it.</p>
+    <div class="sig"><span>Ethan</span>· Version 1 · December 2026</div>
+  </div>
+</section>
+
+<script type="text/plain" id="prompt-src">You are helping me make my first short reel with AI. I am not a video editor and I have never done this before. Guide me one step at a time, and wait for my answer before you move on.
+
+About me
+What I teach or offer: [your topic, product or service]
+Who I help: [the person you help]
+What I have so far: [paste notes, old posts or drafts, however messy, or write "nothing yet"]
+
+Step 1. My message.
+Ask me questions, one at a time, until you can say in two sentences what problem I help with and what change I want for the person watching. Show me those two sentences and let me correct them.
+
+Step 2. What already works.
+Ask me to paste the transcripts of two or three reels on my topic that got at least 5 times the views their account normally gets. For each one, tell me what the first three seconds do to the viewer, how the reel is built beat by beat, and why you think people kept watching and commented. If I have no reels yet, tell me what to look for and carry on with my message.
+
+Step 3. My version.
+Give me three ways to adapt what works in those reels to my message. Keep the structure and the effect on the viewer. The story, the examples and the words are mine. Ask me which one feels right, and ask for a real moment from my life or my work to build it on.
+
+Step 4. The script.
+Write a 10 to 25 second script in plain spoken words, the way I would say it to a friend. Open on a problem my viewer already feels. Cut every line the viewer would not miss. Tell me what the viewer sees, reads and hears in the first three seconds. Then ask me what sounds unlike me, and revise until I say it is right.
+
+Step 5. The build brief.
+When I approve the script, write a build brief I can hand to Claude Code. Include the final script with one picture described for each line, the words on screen, the kind of voice, the look I want, and the format: vertical 9:16, tightly edited, no dead space. Ask me for reference pictures or a reference reel for the look.
+
+Start with Step 1 now.</script>
+<script>
+// The prompt: one source, rendered with the brackets marked and the headings bold.
+const PROMPT = document.getElementById('prompt-src').textContent.trim();
+const pre = document.getElementById('prompt-text');
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+pre.innerHTML = esc(PROMPT)
+  .replace(/\[[^\]]+\]/g, m => '<mark>' + m + '</mark>')
+  .replace(/^(About me|Step \d\. [^\n]+)$/gm, '<b>$1</b>');
+
+const buttons = document.querySelectorAll('[data-copy]');
+const status = document.getElementById('status');
+const openClaude = document.getElementById('open-claude');
+async function copyPrompt() {
+  let ok = false;
+  try { await navigator.clipboard.writeText(PROMPT); ok = true; } catch (e) {}
+  if (!ok) {
+    const ta = document.createElement('textarea'); ta.value = PROMPT; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0'; document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, PROMPT.length);
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  }
+  if (ok) {
+    buttons.forEach(b => { b.classList.add('done'); b.textContent = b.hasAttribute('data-long') ? 'Copied. Now paste it into Claude' : 'Copied'; });
+    status.textContent = '';
+    openClaude.classList.add('show');
+  } else {
+    const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    status.textContent = 'The prompt is selected. Tap Copy in the menu that appears.';
+  }
+}
+buttons.forEach(b => b.addEventListener('click', copyPrompt));
+
+// Feedback: mock only, nothing is sent.
+// Feedback: a rating alone is enough; the note is optional. Thank-you only after the server says ok.
+(() => {
+  const C = window.REEL_CONFIG, R = window.REEL;
+  const form = document.getElementById('fb-form'), btn = document.getElementById('send'), err = document.getElementById('fberr'), box = document.getElementById('feedback');
+  const say = msg => { err.textContent = msg; err.hidden = !msg; };
+  form.addEventListener('change', () => say(''));
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const picked = form.querySelector('input[name=useful]:checked');
+    if (!picked) { say('Pick one of the three answers first.'); return; }
+    const note = document.getElementById('better').value.trim().slice(0, 2000);
+    if (!C.API_BASE) { box.classList.add('sent'); return; }          // review mode: no backend yet
+    btn.disabled = true; btn.textContent = 'Sending…'; say('');
+    try {
+      const rec = R.readSignup();
+      const r = await R.post('/api/leads/v1/feedback', { resource: C.RESOURCE, version: C.VERSION, rating: picked.value, note, token: rec && rec.token || null });
+      if (r.ok) { box.classList.add('sent'); return; }
+      say("That didn't send. Please try again.");
+    } catch (x) { say("That didn't send. Check your connection and try again."); }
+    btn.disabled = false; btn.textContent = 'Send';
+  });
+})();
+
+// Bar: mark the step in view.
+const links = [...document.querySelectorAll('.bar a.s')];
+const byId = Object.fromEntries(links.map(a => [a.getAttribute('href').slice(1), a]));
+const io = new IntersectionObserver(entries => entries.forEach(en => {
+  if (!en.isIntersecting) return;
+  const a = window.scrollY < 40 ? null : byId[en.target.id];
+  links.forEach(l => l.classList.toggle('on', l === a));
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('header.hero, section').forEach(s => io.observe(s));
+</script>
+</body>
+</html>
